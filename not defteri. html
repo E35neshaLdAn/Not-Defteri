@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulut Notlarým</title>
+    <style>
+        :root { --ana-renk: #6200ee; --arka-plan: #f5f5f5; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--arka-plan); margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .app-container { width: 100%; max-width: 500px; background: white; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); padding: 20px; }
+        h1 { color: var(--ana-renk); text-align: center; margin-top: 0; }
+        textarea { width: 100%; height: 120px; border: 2px solid #eee; border-radius: 12px; padding: 15px; box-sizing: border-box; font-size: 16px; resize: none; outline: none; transition: 0.3s; }
+        textarea:focus { border-color: var(--ana-renk); }
+        button { width: 100%; background: var(--ana-renk); color: white; border: none; padding: 15px; border-radius: 12px; font-size: 18px; font-weight: bold; margin-top: 10px; cursor: pointer; transition: 0.3s; }
+        button:active { transform: scale(0.98); opacity: 0.9; }
+        .not-listesi { margin-top: 25px; }
+        .not-kart { background: #fff8e1; padding: 15px; border-radius: 10px; margin-bottom: 10px; border-left: 5px solid #ffc107; position: relative; animation: slideIn 0.3s ease; }
+        .sil-btn { position: absolute; right: 10px; top: 10px; color: #ff5252; cursor: pointer; font-weight: bold; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>?? Notlarým</h1>
+    <textarea id="notInput" placeholder="Yeni bir not yazýn..."></textarea>
+    <button onclick="notEkle()">Notu Kaydet</button>
+
+    <div class="not-listesi" id="notListesi">
+        </div>
+</div>
+
+<script>
+    let notlar = JSON.parse(localStorage.getItem('tumNotlar')) || [];
+
+    function ekraniGuncelle() {
+        const liste = document.getElementById('notListesi');
+        liste.innerHTML = '';
+        notlar.forEach((not, index) => {
+            liste.innerHTML += `
+                <div class="not-kart">
+                    <span class="sil-btn" onclick="notSil(${index})">X</span>
+                    ${not}
+                </div>`;
+        });
+        localStorage.setItem('tumNotlar', JSON.stringify(notlar));
+    }
+
+    function notEkle() {
+        const input = document.getElementById('notInput');
+        if(input.value.trim() !== "") {
+            notlar.unshift(input.value);
+            input.value = '';
+            ekraniGuncelle();
+        }
+    }
+
+    function notSil(index) {
+        notlar.splice(index, 1);
+        ekraniGuncelle();
+    }
+
+    // Sayfa açýldýðýnda notlarý getir
+    ekraniGuncelle();
+</script>
+
+</body>
+</html>
